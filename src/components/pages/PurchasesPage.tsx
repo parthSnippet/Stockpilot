@@ -1,6 +1,7 @@
 import React from 'react';
-import { Home, Info, PackagePlus } from 'lucide-react';
+import { Info, PackagePlus } from 'lucide-react';
 import { useStockPilot } from '../../context/StockPilotContext';
+import { Breadcrumb } from '../Breadcrumb';
 
 export const PurchasesPage: React.FC = () => {
   const { ledger, permissions, openAdjustModal } = useStockPilot();
@@ -9,12 +10,7 @@ export const PurchasesPage: React.FC = () => {
   return (
     <div className="space-y-4">
       <div className="space-y-1.5">
-        <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-          <Home className="w-3.5 h-3.5" />
-          <span>Workspace</span>
-          <span aria-hidden="true">&gt;</span>
-          <span className="text-slate-900 font-semibold">Receive Stock</span>
-        </div>
+        <Breadcrumb items={[{ label: 'Receive Stock' }]} />
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>

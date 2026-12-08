@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from 'react';
-import { Download, Home, Pencil, Plus, Search, SlidersHorizontal } from 'lucide-react';
+import { Download, Pencil, Plus, Search, SlidersHorizontal } from 'lucide-react';
 import { useStockPilot } from '../../context/StockPilotContext';
 import type { StockStatus } from '../../types/stockpilot';
 import { formatMoney, getStockStatus } from '../../utils/format';
+import { Breadcrumb } from '../Breadcrumb';
 import { StatusLabel } from '../StatusLabel';
 
 type StatusFilter = 'all' | StockStatus;
@@ -35,12 +36,26 @@ export const InventoryPage: React.FC = () => {
   return (
     <div className="space-y-4">
       <div className="space-y-1.5">
-        <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-          <Home className="w-3.5 h-3.5" />
-          <span>Workspace</span>
-          <span aria-hidden="true">&gt;</span>
-          <span className="text-slate-900 font-semibold">Products &amp; Stock</span>
-        </div>
+        <Breadcrumb
+          items={
+            statusFilter === 'all'
+              ? [{ label: 'Products & Stock' }]
+              : [
+                  {
+                    label: 'Products & Stock',
+                    onClick: () => setStatusFilter('all'),
+                  },
+                  {
+                    label:
+                      statusFilter === 'in'
+                        ? 'In Stock'
+                        : statusFilter === 'low'
+                        ? 'Low Stock'
+                        : 'Out of Stock',
+                  },
+                ]
+          }
+        />
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>

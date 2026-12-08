@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowDownLeft, ArrowUpRight, Home, SlidersHorizontal } from 'lucide-react';
+import { ArrowDownLeft, ArrowUpRight, SlidersHorizontal } from 'lucide-react';
 import { useStockPilot } from '../../context/StockPilotContext';
 import type { LedgerMovementType } from '../../types/stockpilot';
+import { Breadcrumb } from '../Breadcrumb';
 
 type LedgerFilter = 'all' | LedgerMovementType;
 
@@ -17,12 +18,23 @@ export const MovementsPage: React.FC = () => {
   return (
     <div className="space-y-4">
       <div className="space-y-1.5">
-        <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-          <Home className="w-3.5 h-3.5" />
-          <span>Workspace</span>
-          <span aria-hidden="true">&gt;</span>
-          <span className="text-slate-900 font-semibold">Stock Ledger</span>
-        </div>
+        <Breadcrumb
+          items={
+            filter === 'all'
+              ? [{ label: 'Stock Ledger' }]
+              : [
+                  { label: 'Stock Ledger', onClick: () => setFilter('all') },
+                  {
+                    label:
+                      filter === 'in'
+                        ? 'Stock Received'
+                        : filter === 'sale'
+                        ? 'Sales'
+                        : 'Adjustments',
+                  },
+                ]
+          }
+        />
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>

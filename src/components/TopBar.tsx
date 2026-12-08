@@ -82,9 +82,13 @@ export const TopBar: React.FC<TopBarProps> = ({ onToggleSidebar, onOpenMobileMen
           <PanelLeft className="w-4 h-4" />
         </button>
 
-        <span className="text-base font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0">
+        <button
+          type="button"
+          onClick={() => setActivePage('dashboard')}
+          className="text-base font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 hover:text-[#2563EB]"
+        >
           StockPilot
-        </span>
+        </button>
 
         <span className="hidden md:inline-block h-4 w-px bg-slate-200" aria-hidden="true" />
 

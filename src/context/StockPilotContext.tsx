@@ -97,6 +97,7 @@ interface StockPilotContextValue {
     role: UserRole
   ) => ActionResult;
   logoutUser: () => void;
+  returnToLanding: () => void;
   setActivePage: (page: PageId) => void;
   canAccessPage: (page: PageId) => boolean;
   toggleKeeperInvoicePermission: () => void;
@@ -138,9 +139,7 @@ export const StockPilotProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const [users, setUsers] = useState<UserAccount[]>(() =>
     readStorage<UserAccount[]>(STORAGE_KEYS.users, SEED_USERS)
   );
-  const [currentUserId, setCurrentUserId] = useState<string | null>(() =>
-    readStorage<string | null>(STORAGE_KEYS.currentUserId, SEED_USERS[0].id)
-  );
+  const [currentUserId, setCurrentUserId] = useState<string | null>(null);
   const [keeperCanInvoice, setKeeperCanInvoice] = useState<boolean>(() =>
     readStorage<boolean>(STORAGE_KEYS.keeperCanInvoice, true)
   );
@@ -149,20 +148,7 @@ export const StockPilotProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   );
   const [activePage, setActivePageState] = useState<PageId>('dashboard');
 
-  const initialUser = useMemo(
-    () => users.find((u) => u.id === currentUserId) ?? users[0] ?? null,
-    [users, currentUserId]
-  );
-
-  const [toast, setToast] = useState<ToastMessage | null>(() =>
-    initialUser
-      ? {
-          id: Date.now(),
-          text: `Signed in as ${initialUser.name} (${ROLES[initialUser.role].label})`,
-          tone: 'success',
-        }
-      : null
-  );
+  const [toast, setToast] = useState<ToastMessage | null>(null);
 
   const [modals, setModals] = useState<ModalState>({
     productOpen: false,
@@ -215,14 +201,6 @@ export const StockPilotProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       // ignore
     }
   }, [users]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEYS.currentUserId, JSON.stringify(currentUserId));
-    } catch {
-      // ignore
-    }
-  }, [currentUserId]);
 
   useEffect(() => {
     try {
@@ -352,6 +330,7 @@ export const StockPilotProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     (nextRole: UserRole) => {
       const matchingUser = users.find((u) => u.role === nextRole) ?? SEED_USERS[0];
       setCurrentUserId(matchingUser.id);
+      setActivePageState('dashboard');
       showToast(`Signed in as ${matchingUser.name} (${ROLES[nextRole].label})`, 'success');
     },
     [users, showToast]
@@ -405,6 +384,11 @@ export const StockPilotProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     setCurrentUserId(null);
     showToast('Signed out of StockPilot.', 'info');
   }, [showToast]);
+
+  const returnToLanding = useCallback(() => {
+    setCurrentUserId(null);
+    setActivePageState('dashboard');
+  }, []);
 
   useEffect(() => {
     if (currentUser && !canAccessPage(activePage)) {
@@ -787,6 +771,7 @@ export const StockPilotProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       loginUser,
       registerUser,
       logoutUser,
+      returnToLanding,
       setActivePage,
       canAccessPage,
       toggleKeeperInvoicePermission,
@@ -830,6 +815,7 @@ export const StockPilotProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       loginUser,
       registerUser,
       logoutUser,
+      returnToLanding,
       setActivePage,
       canAccessPage,
       toggleKeeperInvoicePermission,

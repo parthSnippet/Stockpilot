@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { CheckCircle2, Eye, FilePlus2, Home, Info, Search } from 'lucide-react';
+import { CheckCircle2, Eye, FilePlus2, Info, Search } from 'lucide-react';
 import { useStockPilot } from '../../context/StockPilotContext';
 import { formatMoney } from '../../utils/format';
+import { Breadcrumb } from '../Breadcrumb';
 
 export const InvoicesPage: React.FC = () => {
   const { visibleInvoices, permissions, role, openInvoiceModal, openInvoiceDetail } =
@@ -19,12 +20,7 @@ export const InvoicesPage: React.FC = () => {
   return (
     <div className="space-y-4">
       <div className="space-y-1.5">
-        <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-          <Home className="w-3.5 h-3.5" />
-          <span>Workspace</span>
-          <span aria-hidden="true">&gt;</span>
-          <span className="text-slate-900 font-semibold">Sales Invoices</span>
-        </div>
+        <Breadcrumb items={[{ label: 'Sales Invoices' }]} />
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>

@@ -1,8 +1,9 @@
 import React, { useMemo } from 'react';
-import { ArrowRight, Download, FilePlus2, Home, PackagePlus } from 'lucide-react';
+import { ArrowRight, Download, FilePlus2, PackagePlus } from 'lucide-react';
 import { useStockPilot } from '../../context/StockPilotContext';
 import type { ProductCategory } from '../../types/stockpilot';
 import { formatMoney, getStockStatus } from '../../utils/format';
+import { Breadcrumb } from '../Breadcrumb';
 import { StatusLabel } from '../StatusLabel';
 
 export const DashboardPage: React.FC = () => {
@@ -97,12 +98,7 @@ export const DashboardPage: React.FC = () => {
     <div className="space-y-5">
       {/* Breadcrumb + Header */}
       <div className="space-y-1.5">
-        <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-          <Home className="w-3.5 h-3.5" />
-          <span>Workspace</span>
-          <span aria-hidden="true">&gt;</span>
-          <span className="text-slate-900 font-semibold">Dashboard</span>
-        </div>
+        <Breadcrumb items={[{ label: 'Dashboard' }]} />
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">

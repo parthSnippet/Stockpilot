@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Check, Home, Info, Minus, RotateCcw, UserPlus } from 'lucide-react';
+import { Check, Info, Minus, RotateCcw, UserPlus } from 'lucide-react';
 import { useStockPilot } from '../../context/StockPilotContext';
 import { ROLES } from '../../data/seedData';
 import type { UserRole } from '../../types/stockpilot';
+import { Breadcrumb } from '../Breadcrumb';
 
 export const UsersPage: React.FC = () => {
   const {
@@ -62,12 +63,7 @@ export const UsersPage: React.FC = () => {
   return (
     <div className="space-y-4">
       <div className="space-y-1.5">
-        <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500">
-          <Home className="w-3.5 h-3.5" />
-          <span>Workspace</span>
-          <span aria-hidden="true">&gt;</span>
-          <span className="text-slate-900 font-semibold">Users &amp; Roles</span>
-        </div>
+        <Breadcrumb items={[{ label: 'Users & Roles' }]} />
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
