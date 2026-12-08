@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>StockPilot | Inventory, Billing & Stock Control</title>
+    <style>
+        :root {
+            --navy: #14243b;
+            --blue: #315efb;
+            --bg: #f4f7fb;
+            --ink: #17263c;
+            --muted: #718096;
+            --line: #e5ebf3;
+            --green: #12815e;
+            --amber: #a96a05;
+            --red: #c33d49
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 14px/1.45 Inter, system-ui, Segoe UI, sans-serif
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        .app {
+            display: flex;
+            min-height: 100vh
+        }
+
+        .side {
+            width: 235px;
+            background: var(--navy);
+            color: #dce5f2;
+            padding: 22px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            flex-shrink: 0
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 8px
+        }
+
+        .logo {
+            width: 37px;
+            height: 37px;
+            border-radius: 11px;
+            background: var(--blue);
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-weight: 800;
+            font-size: 18px
+        }
+
+        .brand b {
+            font-size: 17px;
+            color: white
+        }
+
+        .brand small {
+            display: block;
+            font-size: 10px;
+            color: #9eafc7;
+            letter-spacing: 1px
+        }
+
+        .navlabel {
+            font-size: 10px;
+            letter-spacing: 1.3px;
+            color: #8295b0;
+            padding: 0 11px;
+            margin-bottom: 6px
+        }
+
+        .nav button {
+            display: flex;
+            width: 100%;
+            gap: 12px;
+            align-items: center;
+            padding: 11px;
+            border: 0;
+            border-radius: 9px;
+            background: none;
+            color: #c5d1e2;
+            text-align: left;
+            margin: 3px 0
+        }
+
+        .nav button.active,
+        .nav button:hover {
+            background: #263c5b;
+            color: white
+        }
+
+        .nav button span:first-child {
+            width: 19px;
+            text-align: center
+        }
+
+        .sidefoot {
+            margin-top: auto;
+            border-top: 1px solid #30445f;
+            padding: 15px 9px 0;
+            color: #a9b9ce;
+            font-size: 12px
+        }
+
+        .main {
+            min-width: 0;
+            flex: 1
+        }
+
+        .top {
+            height: 68px;
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            gap: 12px
+        }
+
+        .crumb {
+            color: var(--muted)
+        }
+
+        .topright {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .top select {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 8px;
+            background: #fff
+        }
+
+        .avatar {
+            width: 33px;
+            height: 33px;
+            border-radius: 50%;
+            background: #e7edff;
+            color: var(--blue);
+            display: grid;
+            place-items: center;
+            font-weight: 800
+        }
+
+        .wrap {
+            max-width: 1500px;
+            margin: auto;
+            padding: 27px 28px 45px
+        }
+
+        .head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 22px
+        }
+
+        .head h1 {
+            font-size: 25px;
+            margin: 0 0 4px;
+            letter-spacing: -.5px
+        }
+
+        .head p {
+            margin: 0;
+            color: var(--muted)
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 9px;
+            padding: 10px 14px;
+            font-weight: 700
+        }
+
+        .primary {
+            background: var(--blue);
+            color: white
+        }
+
+        .secondary {
+            background: #fff;
+            border: 1px solid var(--line);
+            color: #34445b
+        }
+
+        .danger {
+            background: #fff0f1;
+            color: var(--red);
+            border: 1px solid #f4d6d9
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 13px;
+            margin-bottom: 18px
+        }
+
+        .stat,
+        .panel {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 13px
+        }
+
+        .stat {
+            padding: 17px
+        }
+
+        .stat label {
+            color: var(--muted);
+            font-weight: 650;
+            font-size: 12px
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 26px;
+            margin: 8px 0 2px
+        }
+
+        .stat small {
+            color: var(--muted)
+        }
+
+        .panel {
+            margin-bottom: 17px;
+            overflow: hidden
+        }
+
+        .ph {
+            padding: 16px 19px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px
+        }
+
+        .ph h2 {
+            font-size: 16px;
+            margin: 0
+        }
+
+        .ph p {
+            font-size: 12px;
+            color: var(--muted);
+            margin: 3px 0 0
+        }
+
+        .toolbar {
+            padding: 13px 18px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .toolbar input,
+        .toolbar select,
+        .field input,
+        .field select,
+        .field textarea {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 10px;
+            background: #fff;
+            min-width: 0
+        }
+
+        .toolbar input {
+            flex: 1;
+            min-width: 190px
+        }
+
+        .tablewrap {
+            overflow: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap
+        }
+
+        th {
+            text-align: left;
+            color: #8793a5;
+            background: #fafbfd;
+            text-transform: uppercase;
+            font-size: 10px;
+            letter-spacing: .7px;
+            padding: 11px 18px
+        }
+
+        td {
+            padding: 13px 18px;
+            border-top: 1px solid #edf1f6;
+            font-size: 13px
+        }
+
+        tbody tr:hover {
+            background: #fbfcff
+        }
+
+        .pill {
+            display: inline-flex;
+            padding: 4px 8px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 750
+        }
+
+        .ok {
+            background: #e7f7f0;
+            color: var(--green)
+        }
+
+        .low {
+            background: #fff4df;
+            color: var(--amber)
+        }
+
+        .out {
+            background: #ffebed;
+            color: var(--red)
+        }
+
+        .blue {
+            background: #edf2ff;
+            color: #365bd5
+        }
+
+        .product {
+            display: flex;
+            gap: 9px;
+            align-items: center
+        }
+
+        .picon {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: #eef3fb;
+            display: grid;
+            place-items: center
+        }
+
+        .linkbtn {
+            border: 0;
+            background: none;
+            color: var(--blue);
+            font-weight: 700;
+            padding: 5px
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        .grid2 {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 16px
+        }
+
+        .activity {
+            padding: 5px 18px
+        }
+
+        .activity div {
+            padding: 12px 0;
+            border-bottom: 1px solid #eff2f6
+        }
+
+        .activity div:last-child {
+            border: 0
+        }
+
+        .activity b {
+            font-size: 12px
+        }
+
+        .activity p {
+            font-size: 12px;
+            color: var(--muted);
+            margin: 3px 0
+        }
+
+        .alert {
+            padding: 12px 18px;
+            border-bottom: 1px solid #eff2f6
+        }
+
+        .alert b {
+            font-size: 12px
+        }
+
+        .alert p {
+            font-size: 12px;
+            color: var(--muted);
+            margin: 3px 0
+        }
+
+        .modalbg {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #0b1729aa;
+            z-index: 10;
+            align-items: center;
+            justify-content: center;
+            padding: 14px
+        }
+
+        .modalbg.show {
+            display: flex
+        }
+
+        .modal {
+            width: min(760px, 100%);
+            max-height: 94vh;
+            overflow: auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 70px #0003
+        }
+
+        .mh {
+            padding: 18px 21px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .mh h3 {
+            margin: 0;
+            font-size: 18px
+        }
+
+        .x {
+            border: 0;
+            background: none;
+            font-size: 23px;
+            color: #78869a
+        }
+
+        .mb {
+            padding: 19px 21px
+        }
+
+        .mf {
+            padding: 15px 21px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px
+        }
+
+        .formgrid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px
+        }
+
+        .field label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #536176
+        }
+
+        .field.full {
+            grid-column: 1/-1
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%
+        }
+
+        .itemsline {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 13px
+        }
+
+        .itemsline th,
+        .itemsline td {
+            padding: 9px 7px
+        }
+
+        .itemsline input,
+        .itemsline select {
+            width: 100%;
+            min-width: 65px;
+            padding: 8px;
+            border: 1px solid var(--line);
+            border-radius: 7px
+        }
+
+        .totalbox {
+            margin: 15px 0 0 auto;
+            width: min(300px, 100%);
+            background: #f7f9fc;
+            padding: 13px;
+            border-radius: 10px
+        }
+
+        .totalrow {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0
+        }
+
+        .totalrow.grand {
+            font-size: 18px;
+            font-weight: 800;
+            border-top: 1px solid var(--line);
+            margin-top: 6px;
+            padding-top: 10px
+        }
+
+        .stockmsg {
+            font-size: 11px;
+            color: var(--red);
+            display: block;
+            white-space: normal
+        }
+
+        .notice {
+            padding: 11px 13px;
+            border-radius: 9px;
+            background: #fff5e5;
+            color: #8b5b0a;
+            font-size: 12px;
+            margin-bottom: 12px
+        }
+
+        .toast {
+            position: fixed;
+            right: 18px;
+            bottom: 18px;
+            background: #14243b;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 9px;
+            display: none;
+            z-index: 20
+        }
+
+        .toast.show {
+            display: block
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: var(--muted)
+        }
+
+        .role-note {
+            font-size: 11px;
+            color: #9eb0c8;
+            margin-top: 5px
+        }
+
+        @media(max-width:950px) {
+            .side {
+                width: 190px
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .grid2 {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:650px) {
+            .side {
+                width: 58px;
+                padding: 16px 7px
+            }
+
+            .brand {
+                padding: 0;
+                justify-content: center
+            }
+
+            .brand>div:last-child,
+            .navlabel,
+            .nav button span:not(:first-child),
+            .sidefoot {
+                display: none
+            }
+
+            .nav button {
+                justify-content: center;
+                padding: 12px 4px
+            }
+
+            .top {
+                padding: 0 12px
+            }
+
+            .wrap {
+                padding: 20px 12px
+            }
+
+            .head {
+                display: block
+            }
+
+            .actions {
+                margin-top: 13px
+            }
+
+            .head h1 {
+                font-size: 22px
+            }
+
+            .cards {
+                gap: 8px
+            }
+
+            .stat {
+                padding: 12px
+            }
+
+            .stat strong {
+                font-size: 22px
+            }
+
+            .formgrid {
+                grid-template-columns: 1fr
+            }
+
+            .field.full {
+                grid-column: auto
+            }
+
+            .ph {
+                padding: 14px
+            }
+
+            .toolbar {
+                padding: 11px
+            }
+
+            .topright .userlabel {
+                display: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <aside class="side">
+            <div class="brand">
+                <div class="logo">S</div>
+                <div><b>StockPilot</b><small>INVENTORY & BILLING</small></div>
+            </div>
+            <div>
+                <div class="navlabel">WORKSPACE</div>
+                <nav class="nav">
+                    <button class="active" data-page="dashboard"><span>▦</span><span>Dashboard</span></button><button
+                        data-page="inventory"><span>▤</span><span>Products & stock</span></button><button
+                        data-page="invoices"><span>▧</span><span>Sales invoices</span></button><button
+                        data-page="movements"><span>⇄</span><span>Stock ledger</span></button><button
+                        data-page="purchases"><span>＋</span><span>Purchases / GRN</span></button>
+                </nav>
+            </div>
+            <div>
+                <div class="navlabel">CONTROL</div>
+                <nav class="nav"><button data-page="users"><span>♙</span><span>Users &
+                            permissions</span></button><button
+                        data-page="reports"><span>▥</span><span>Reports</span></button></nav>
+            </div>
+            <div class="sidefoot">DEMO BUSINESS<div class="role-note">Mohammad Irshad · Patna</div>
+            </div>
+        </aside>
+        <main class="main">
+            <header class="top">
+                <div class="crumb">StockPilot / <b id="pageCrumb">Dashboard</b></div>
+                <div class="topright"><span class="userlabel" style="font-size:12px;color:#718096">View as</span><select
+                        id="roleSelect" aria-label="Switch demo role">
+                        <option value="owner">Owner / Admin</option>
+                        <option value="keeper">Store Keeper</option>
+                        <option value="sales">Sales Person</option>
+                    </select>
+                    <div class="avatar" id="avatar">MI</div>
+                </div>
+            </header>
+            <div class="wrap">
+                <section id="page-dashboard" class="page">
+                    <div class="head">
+                        <div>
+                            <h1>Business overview</h1>
+                            <p>Stock position, billing activity and actions that need attention.</p>
+                        </div>
+                        <div class="actions"><button class="btn secondary" onclick="exportCSV()">↓ Export
+                                stock</button><button class="btn primary" onclick="openInvoice()">＋ Create
+                                invoice</button></div>
+                    </div>
+                    <div class="cards">
+                        <div class="stat"><label>Active products</label><strong id="kProducts">0</strong><small>Unique
+                                product SKUs</small></div>
+                        <div class="stat"><label>Total units available</label><strong
+                                id="kUnits">0</strong><small>Current sellable quantity</small></div>
+                        <div class="stat"><label>Low stock products</label><strong id="kLow">0</strong><small>At or
+                                below reorder point</small></div>
+                        <div class="stat"><label>Invoices created</label><strong
+                                id="kInvoices">0</strong><small>Successful demo invoices</small></div>
+                    </div>
+                    <div class="grid2">
+                        <section class="panel">
+                            <div class="ph">
+                                <div>
+                                    <h2>Recent invoices</h2>
+                                    <p>Sales bills successfully posted</p>
+                                </div><button class="linkbtn" onclick="go('invoices')">View all</button>
+                            </div>
+                            <div class="tablewrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Invoice</th>
+                                            <th>Customer</th>
+                                            <th>Date</th>
+                                            <th>Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentInvoices"></tbody>
+                                </table>
+                            </div>
+                        </section>
+                        <section class="panel">
+                            <div class="ph">
+                                <div>
+                                    <h2>Stock alerts</h2>
+                                    <p>Review replenishment requirements</p>
+                                </div><span class="pill low">Attention</span>
+                            </div>
+                            <div id="dashboardAlerts"></div>
+                        </section>
+                    </div>
+                    <section class="panel">
+                        <div class="ph">
+                            <div>
+                                <h2>Recent stock activity</h2>
+                                <p>Purchases, sales and adjustments</p>
+                            </div><button class="linkbtn" onclick="go('movements')">Open ledger</button>
+                        </div>
+                        <div class="activity" id="recentActivity"></div>
+                    </section>
+                </section>
+                <section id="page-inventory" class="page hidden">
+                    <div class="head">
+                        <div>
+                            <h1>Products & stock</h1>
+                            <p>Maintain product details, prices, SKU codes and available stock.</p>
+                        </div>
+                        <div class="actions"><button class="btn secondary" onclick="exportCSV()">↓ Export
+                                CSV</button><button class="btn primary" id="addProductBtn" onclick="openProduct()">＋ Add
+                                product</button></div>
+                    </div>
+                    <div class="panel">
+                        <div class="toolbar"><input id="productSearch"
+                                placeholder="Search product name, SKU or barcode..." oninput="renderProducts()"><select
+                                id="productFilter" onchange="renderProducts()">
+                                <option value="all">All stock status</option>
+                                <option value="in">In stock</option>
+                                <option value="low">Low stock</option>
+                                <option value="out">Out of stock</option>
+                            </select><select id="productCategory" onchange="renderProducts()">
+                                <option value="all">All categories</option>
+                                <option>Electronics</option>
+                                <option>Office supplies</option>
+                                <option>Packaging</option>
+                                <option>Hardware</option>
+                            </select></div>
+                        <div class="tablewrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>SKU / Barcode</th>
+                                        <th>Category</th>
+                                        <th>Sell price</th>
+                                        <th>Available</th>
+                                        <th>Reorder at</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productRows"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                <section id="page-invoices" class="page hidden">
+                    <div class="head">
+                        <div>
+                            <h1>Sales invoices</h1>
+                            <p>Create customer bills and review completed transactions.</p>
+                        </div><button class="btn primary" onclick="openInvoice()">＋ Create invoice</button>
+                    </div>
+                    <div class="panel">
+                        <div class="toolbar"><input id="invoiceSearch" placeholder="Search invoice or customer..."
+                                oninput="renderInvoices()"></div>
+                        <div class="tablewrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Invoice no.</th>
+                                        <th>Date</th>
+                                        <th>Customer</th>
+                                        <th>Created by</th>
+                                        <th>Items</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="invoiceRows"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                <section id="page-movements" class="page hidden">
+                    <div class="head">
+                        <div>
+                            <h1>Stock movement ledger</h1>
+                            <p>Trace every stock-in, stock-out and manual adjustment.</p>
+                        </div><button class="btn primary" onclick="openAdjustment()">＋ Adjust stock</button>
+                    </div>
+                    <div class="panel">
+                        <div class="tablewrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Date/time</th>
+                                        <th>Product</th>
+                                        <th>SKU</th>
+                                        <th>Movement</th>
+                                        <th>Quantity</th>
+                                        <th>Reference / note</th>
+                                        <th>User</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ledgerRows"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                <section id="page-purchases" class="page hidden">
+                    <div class="head">
+                        <div>
+                            <h1>Purchases & goods received</h1>
+                            <p>Record supplier deliveries to increase available stock.</p>
+                        </div><button class="btn primary" onclick="openAdjustment('in')">＋ Receive stock</button>
+                    </div>
+                    <div class="notice">Demo workflow: receiving stock posts an inward movement to the stock ledger. A
+                        production version should add supplier purchase orders, GRN approval and supplier invoices.
+                    </div>
+                    <div class="panel">
+                        <div class="ph">
+                            <div>
+                                <h2>Inbound stock activity</h2>
+                                <p>Recent receipts</p>
+                            </div>
+                        </div>
+                        <div class="activity" id="purchaseActivity"></div>
+                    </div>
+                </section>
+                <section id="page-users" class="page hidden">
+                    <div class="head">
+                        <div>
+                            <h1>Users & permissions</h1>
+                            <p>Role-based access for owner, store keeper and sales person.</p>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="ph">
+                            <div>
+                                <h2>Role access matrix</h2>
+                                <p>Demo permissions; owner can oversee all operations.</p>
+                            </div>
+                        </div>
+                        <div class="tablewrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Module / action</th>
+                                        <th>Owner / Admin</th>
+                                        <th>Store keeper</th>
+                                        <th>Sales person</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>View stock and product list</td>
+                                        <td>✓</td>
+                                        <td>✓</td>
+                                        <td>✓</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Add / edit products</td>
+                                        <td>✓</td>
+                                        <td>✓</td>
+                                        <td>View only</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Receive stock / GRN</td>
+                                        <td>✓</td>
+                                        <td>✓</td>
+                                        <td>—</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Stock adjustment</td>
+                                        <td>✓</td>
+                                        <td>✓</td>
+                                        <td>—</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Create sales invoice</td>
+                                        <td>✓</td>
+                                        <td>Optional by owner</td>
+                                        <td>✓</td>
+                                    </tr>
+                                    <tr>
+                                        <td>View all invoices</td>
+                                        <td>✓</td>
+                                        <td>Limited</td>
+                                        <td>Own invoices</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Reports / stock valuation</td>
+                                        <td>✓</td>
+                                        <td>Limited</td>
+                                        <td>—</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Manage users / permissions</td>
+                                        <td>✓</td>
+                                        <td>—</td>
+                                        <td>—</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="notice">Use the “View as” selector in the top bar to test each role. This is a front-end
+                        demonstration only; real permissions must also be enforced by the backend API.</div>
+                </section>
+                <section id="page-reports" class="page hidden">
+                    <div class="head">
+                        <div>
+                            <h1>Reports</h1>
+                            <p>Quick operational summaries for the demo data.</p>
+                        </div><button class="btn secondary" onclick="exportCSV()">↓ Export inventory CSV</button>
+                    </div>
+                    <div class="cards">
+                        <div class="stat"><label>Stock cost value</label><strong
+                                id="stockValue">₹0</strong><small>Available units × unit cost</small></div>
+                        <div class="stat"><label>Potential sales value</label><strong
+                                id="salesValue">₹0</strong><small>Available units × selling price</small></div>
+                        <div class="stat"><label>Out of stock SKUs</label><strong id="outSkus">0</strong><small>Need
+                                replenishment</small></div>
+                        <div class="stat"><label>Sales total</label><strong id="salesTotal">₹0</strong><small>Posted
+                                demo invoices</small></div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <div class="modalbg" id="productModal">
+        <div class="modal">
+            <div class="mh">
+                <h3>Add product</h3><button class="x" onclick="hide('productModal')">×</button>
+            </div>
+            <form id="productForm">
+                <div class="mb">
+                    <div class="formgrid">
+                        <div class="field full"><label>Product name *</label><input name="name" required
+                                placeholder="Product name"></div>
+                        <div class="field"><label>SKU / Item code *</label><input name="sku" required
+                                placeholder="Unique code"></div>
+                        <div class="field"><label>Barcode (optional)</label><input name="barcode"
+                                placeholder="Barcode number"></div>
+                        <div class="field"><label>Category</label><select name="category">
+                                <option>Electronics</option>
+                                <option>Office supplies</option>
+                                <option>Packaging</option>
+                                <option>Hardware</option>
+                            </select></div>
+                        <div class="field"><label>Unit</label><select name="unit">
+                                <option>pcs</option>
+                                <option>box</option>
+                                <option>kg</option>
+                                <option>litre</option>
+                                <option>pack</option>
+                                <option>roll</option>
+                            </select></div>
+                        <div class="field"><label>Opening quantity</label><input name="qty" type="number" min="0"
+                                value="0" required></div>
+                        <div class="field"><label>Reorder level</label><input name="reorder" type="number" min="0"
+                                value="5"></div>
+                        <div class="field"><label>Unit cost (₹)</label><input name="cost" type="number" min="0"
+                                step=".01" value="0"></div>
+                        <div class="field"><label>Selling price (₹) *</label><input name="price" type="number" min="0"
+                                step=".01" value="0" required></div>
+                    </div>
+                </div>
+                <div class="mf"><button type="button" class="btn secondary"
+                        onclick="hide('productModal')">Cancel</button><button class="btn primary">Save product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="modalbg" id="invoiceModal">
+        <div class="modal">
+            <div class="mh">
+                <div>
+                    <h3>Create sales invoice</h3>
+                    <div style="font-size:11px;color:#718096">Invoice posts only after stock validation succeeds</div>
+                </div><button class="x" onclick="hide('invoiceModal')">×</button>
+            </div>
+            <form id="invoiceForm">
+                <div class="mb">
+                    <div class="formgrid">
+                        <div class="field"><label>Customer name *</label><input name="customer" required
+                                placeholder="Customer / company"></div>
+                        <div class="field"><label>Customer phone</label><input name="phone" placeholder="Mobile number">
+                        </div>
+                        <div class="field"><label>Invoice date</label><input name="date" type="date" id="invoiceDate"
+                                required></div>
+                        <div class="field"><label>Payment method</label><select name="payment">
+                                <option>Cash</option>
+                                <option>UPI</option>
+                                <option>Bank transfer</option>
+                                <option>Credit</option>
+                            </select></div>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:19px">
+                        <b>Invoice items</b><button type="button" class="btn secondary" onclick="addLine()">＋ Add
+                            item</button></div>
+                    <div class="tablewrap">
+                        <table class="itemsline">
+                            <thead>
+                                <tr>
+                                    <th style="width:43%">Product</th>
+                                    <th>Available</th>
+                                    <th>Qty</th>
+                                    <th>Rate ₹</th>
+                                    <th>Amount</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="invoiceLines"></tbody>
+                        </table>
+                    </div>
+                    <div id="invoiceValidation" style="margin-top:10px"></div>
+                    <div class="totalbox">
+                        <div class="totalrow"><span>Subtotal</span><b id="subtotal">₹0.00</b></div>
+                        <div class="totalrow"><span>Tax (editable %)</span><input id="taxRate" type="number" min="0"
+                                max="100" value="0"
+                                style="width:65px;padding:4px;border:1px solid var(--line);border-radius:5px"
+                                oninput="calcInvoice()">%</div>
+                        <div class="totalrow"><span>Tax amount</span><b id="taxAmount">₹0.00</b></div>
+                        <div class="totalrow grand"><span>Grand total</span><b id="grandTotal">₹0.00</b></div>
+                    </div>
+                    <div class="notice" style="margin-top:13px">Stock is reserved/deducted only when the invoice is
+                        successfully saved. Failed validation will not change stock.</div>
+                </div>
+                <div class="mf"><button type="button" class="btn secondary"
+                        onclick="hide('invoiceModal')">Cancel</button><button class="btn primary"
+                        id="postInvoiceBtn">Validate & create invoice</button></div>
+            </form>
+        </div>
+    </div>
+    <div class="modalbg" id="adjustModal">
+        <div class="modal">
+            <div class="mh">
+                <h3 id="adjustTitle">Stock adjustment</h3><button class="x" onclick="hide('adjustModal')">×</button>
+            </div>
+            <form id="adjustForm">
+                <div class="mb">
+                    <div class="formgrid">
+                        <div class="field full"><label>Product *</label><select name="sku" id="adjustSku"
+                                required></select></div>
+                        <div class="field"><label>Movement type</label><select name="type" id="adjustType">
+                                <option value="in">Stock received (+)</option>
+                                <option value="out">Stock issued (-)</option>
+                                <option value="set">Set corrected physical count</option>
+                            </select></div>
+                        <div class="field"><label>Quantity *</label><input name="qty" type="number" min="0" required>
+                        </div>
+                        <div class="field full"><label>Reason / reference *</label><input name="note" required
+                                placeholder="Purchase receipt, damaged goods, count correction..."></div>
+                    </div>
+                </div>
+                <div class="mf"><button type="button" class="btn secondary"
+                        onclick="hide('adjustModal')">Cancel</button><button class="btn primary">Save movement</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script>
+        const seed = [["Wireless Mouse", "ELE-001", "Electronics", "pcs", 145, 20, 450, 699, "🖱️"], ["USB-C Cable 1m", "ELE-002", "Electronics", "pcs", 12, 25, 120, 199, "🔌"], ["A4 Paper Ream", "OFF-001", "Office supplies", "pack", 320, 40, 235, 299, "📄"], ["Thermal Label Roll", "PKG-001", "Packaging", "roll", 8, 15, 90, 149, "🏷️"], ["Packing Tape", "PKG-002", "Packaging", "pcs", 210, 30, 35, 59, "📦"], ["Safety Gloves", "HAR-001", "Hardware", "pair", 0, 10, 65, 99, "🧤"], ["Keyboard", "ELE-003", "Electronics", "pcs", 64, 15, 780, 1099, "⌨️"], ["Storage Box", "PKG-003", "Packaging", "pcs", 525, 50, 110, 169, "🗃️"]];
+        let products = JSON.parse(localStorage.getItem("sp_products") || "null") || seed.map(a => ({name: a[0], sku: a[1], category: a[2], unit: a[3], qty: a[4], reorder: a[5], cost: a[6], price: a[7], icon: a[8], barcode: ""}));
+        let invoices = JSON.parse(localStorage.getItem("sp_invoices") || "[]");
+        let ledger = JSON.parse(localStorage.getItem("sp_ledger") || "[]");
+        let role = "owner"; const $ = id => document.getElementById(id); const money = n => "₹" + Number(n || 0).toLocaleString("en-IN", {minimumFractionDigits: 2, maximumFractionDigits: 2}); const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c])); const status = p => p.qty === 0 ? "out" : p.qty <= p.reorder ? "low" : "in";
+        function persist() {localStorage.setItem("sp_products", JSON.stringify(products)); localStorage.setItem("sp_invoices", JSON.stringify(invoices)); localStorage.setItem("sp_ledger", JSON.stringify(ledger))}
+        function toast(s) {$("toast").textContent = s; $("toast").classList.add("show"); setTimeout(() => $("toast").classList.remove("show"), 2600)}
+        function show(id) {$(id).classList.add("show")} function hide(id) {$(id).classList.remove("show")}
+        function go(page) {document.querySelectorAll(".page").forEach(x => x.classList.add("hidden")); $("page-" + page).classList.remove("hidden"); document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.page === page)); $("pageCrumb").textContent = ({dashboard: "Dashboard", inventory: "Products & stock", invoices: "Sales invoices", movements: "Stock ledger", purchases: "Purchases / GRN", users: "Users & permissions", reports: "Reports"})[page]; renderAll()}
+        document.querySelectorAll(".nav button").forEach(b => b.onclick = () => go(b.dataset.page));
+        $("roleSelect").onchange = e => {role = e.target.value; $("avatar").textContent = role === "owner" ? "MI" : role === "keeper" ? "SK" : "SP"; applyRole(); toast("Demo role switched: " + e.target.options[e.target.selectedIndex].text)};
+        function applyRole() {let canManage = role !== "sales"; $("addProductBtn").classList.toggle("hidden", !canManage); document.querySelector('[onclick="openAdjustment()"]')?.classList.toggle("hidden", !canManage); document.querySelectorAll('.nav button[data-page="users"],.nav button[data-page="reports"]').forEach(b => b.classList.toggle("hidden", role !== "owner")); document.querySelectorAll('.nav button[data-page="purchases"],.nav button[data-page="movements"]').forEach(b => b.classList.toggle("hidden", role === "sales"))}
+        function renderProducts() {let q = ($("productSearch")?.value || "").toLowerCase(), f = $("productFilter")?.value || "all", c = $("productCategory")?.value || "all"; let arr = products.filter(p => (p.name + " " + p.sku + " " + p.barcode).toLowerCase().includes(q) && (f === "all" || status(p) === f) && (c === "all" || p.category === c)); $("productRows").innerHTML = arr.length ? arr.map(p => `<tr><td><div class="product"><span class="picon">${p.icon || "📦"}</span><b>${esc(p.name)}</b></div></td><td>${esc(p.sku)}<br><small style="color:#8290a2">${esc(p.barcode || "—")}</small></td><td>${esc(p.category)}</td><td>${money(p.price)}</td><td><b>${p.qty} ${esc(p.unit)}</b></td><td>${p.reorder}</td><td><span class="pill ${status(p)}">${status(p) === "in" ? "In stock" : status(p) === "low" ? "Low stock" : "Out of stock"}</span></td><td><button class="linkbtn" onclick="openAdjustment(null,'${esc(p.sku)}')">Adjust</button></td></tr>`).join("") : `<tr><td colspan="8" class="empty">No products match this search.</td></tr>`}
+        function renderInvoices() {let q = ($("invoiceSearch")?.value || "").toLowerCase(); let a = invoices.filter(i => (i.no + " " + i.customer).toLowerCase().includes(q)); $("invoiceRows").innerHTML = a.length ? a.map(i => `<tr><td><b>${esc(i.no)}</b></td><td>${esc(i.date)}</td><td>${esc(i.customer)}<br><small>${esc(i.phone || "")}</small></td><td>${esc(i.by)}</td><td>${i.lines.length}</td><td><b>${money(i.total)}</b></td><td><span class="pill ok">Posted</span></td><td><button class="linkbtn" onclick="viewInvoice('${esc(i.no)}')">View</button></td></tr>`).join("") : `<tr><td colspan="8" class="empty">No invoices created yet.</td></tr>`}
+        function renderLedger() {$("ledgerRows").innerHTML = ledger.length ? ledger.map(l => `<tr><td>${esc(l.time)}</td><td>${esc(l.name)}</td><td>${esc(l.sku)}</td><td><span class="pill ${l.type === "in" ? "ok" : l.type === "sale" ? "blue" : "low"}">${l.type === "in" ? "Stock in" : l.type === "sale" ? "Sale / stock out" : "Adjustment"}</span></td><td>${l.type === "in" ? "+" : "−"}${l.qty}</td><td>${esc(l.note)}</td><td>${esc(l.user)}</td></tr>`).join("") : `<tr><td colspan="7" class="empty">No stock movements recorded.</td></tr>`}
+        function renderAll() {renderProducts(); renderInvoices(); renderLedger(); let units = products.reduce((s, p) => s + p.qty, 0), low = products.filter(p => status(p) !== "in"); $("kProducts").textContent = products.length; $("kUnits").textContent = units.toLocaleString("en-IN"); $("kLow").textContent = low.length; $("kInvoices").textContent = invoices.length; $("recentInvoices").innerHTML = invoices.slice(0, 5).map(i => `<tr><td>${esc(i.no)}</td><td>${esc(i.customer)}</td><td>${esc(i.date)}</td><td>${money(i.total)}</td></tr>`).join("") || '<tr><td colspan="4" class="empty">No invoices yet</td></tr>'; $("dashboardAlerts").innerHTML = low.map(p => `<div class="alert"><b>${esc(p.name)} · ${p.qty === 0 ? "Out of stock" : "Low stock"}</b><p>${p.qty} ${esc(p.unit)} available · Reorder at ${p.reorder}</p></div>`).join("") || '<div class="empty">No stock alerts. All good.</div>'; $("recentActivity").innerHTML = ledger.slice(0, 5).map(l => `<div><b>${esc(l.type === "in" ? "Stock received" : l.type === "sale" ? "Invoice stock deduction" : "Stock adjustment")} · ${esc(l.name)}</b><p>${l.type === "in" ? "+" : "−"}${l.qty} ${esc(l.note)} · ${esc(l.time)}</p></div>`).join("") || '<div class="empty">No activity yet</div>'; $("purchaseActivity").innerHTML = ledger.filter(l => l.type === "in").slice(0, 10).map(l => `<div><b>${esc(l.name)} · +${l.qty}</b><p>${esc(l.note)} · ${esc(l.time)} · ${esc(l.user)}</p></div>`).join("") || '<div class="empty">No stock receipts yet.</div>'; $("stockValue").textContent = money(products.reduce((s, p) => s + p.qty * p.cost, 0)); $("salesValue").textContent = money(products.reduce((s, p) => s + p.qty * p.price, 0)); $("outSkus").textContent = products.filter(p => p.qty === 0).length; $("salesTotal").textContent = money(invoices.reduce((s, i) => s + i.total, 0))}
+        function openProduct() {if (role === "sales") return toast("Your role cannot add products."); $("productForm").reset(); show("productModal")}
+        $("productForm").onsubmit = e => {e.preventDefault(); if (role === "sales") return; let d = Object.fromEntries(new FormData(e.target)); if (products.some(p => p.sku.toLowerCase() === d.sku.toLowerCase())) return toast("SKU already exists."); let p = {...d, qty: +d.qty, reorder: +d.reorder, cost: +d.cost, price: +d.price, icon: "📦"}; products.unshift(p); if (p.qty) ledger.unshift({name: p.name, sku: p.sku, type: "in", qty: p.qty, note: "Opening stock", user: roleLabel(), time: now()}); persist(); hide("productModal"); renderAll(); toast("Product created.")};
+        function openAdjustment(type = "in", sku = "") {if (role === "sales") return toast("Sales users cannot change stock."); $("adjustForm").reset(); $("adjustSku").innerHTML = products.map(p => `<option value="${esc(p.sku)}">${esc(p.name)} · ${esc(p.sku)} (Available: ${p.qty})</option>`).join(""); if (sku) $("adjustSku").value = sku; $("adjustType").value = type; show("adjustModal")}
+        $("adjustForm").onsubmit = e => {e.preventDefault(); let d = Object.fromEntries(new FormData(e.target)), p = products.find(x => x.sku === d.sku), n = +d.qty; if (d.type === "out" && n > p.qty) return toast("Cannot issue more than available stock."); if (d.type === "set" && n < 0) return toast("Quantity cannot be negative."); let old = p.qty; p.qty = d.type === "in" ? old + n : d.type === "out" ? old - n : n; ledger.unshift({name: p.name, sku: p.sku, type: d.type === "in" ? "in" : "adjust", qty: d.type === "set" ? Math.abs(n - old) : n, note: d.note + (d.type === "set" ? " (count corrected from " + old + " to " + n + ")" : ""), user: roleLabel(), time: now()}); persist(); hide("adjustModal"); renderAll(); toast("Stock updated successfully.")};
+        function roleLabel() {return role === "owner" ? "Owner" : role === "keeper" ? "Store Keeper" : "Sales Person"} function now() {return new Date().toLocaleString()}
+        function openInvoice() {$("invoiceForm").reset(); $("invoiceDate").value = new Date().toISOString().slice(0, 10); $("invoiceLines").innerHTML = ""; addLine(); calcInvoice(); $("invoiceValidation").innerHTML = ""; show("invoiceModal")}
+        function addLine() {let tr = document.createElement("tr"); tr.innerHTML = `<td><select class="lineProduct" onchange="lineChanged(this)"><option value="">Choose product</option>${products.map(p => `<option value="${esc(p.sku)}">${esc(p.name)} · ${esc(p.sku)}</option>`).join("")}</select><small class="stockmsg"></small></td><td class="avail">—</td><td><input class="lineQty" type="number" min="1" value="1" oninput="calcInvoice()"></td><td><input class="lineRate" type="number" min="0" step=".01" value="0" oninput="calcInvoice()"></td><td class="lineAmount">₹0.00</td><td><button type="button" class="linkbtn" onclick="this.closest('tr').remove();calcInvoice()">×</button></td>`; $("invoiceLines").appendChild(tr); calcInvoice()}
+        function lineChanged(sel) {let p = products.find(x => x.sku === sel.value), tr = sel.closest("tr"); tr.querySelector(".avail").textContent = p ? p.qty : "—"; tr.querySelector(".lineRate").value = p ? p.price : 0; calcInvoice()}
+        function invoiceCheck() {let errors = [], requested = {}; document.querySelectorAll("#invoiceLines tr").forEach((tr, idx) => {let sku = tr.querySelector(".lineProduct").value, qty = +tr.querySelector(".lineQty").value; if (!sku) {errors.push("Line " + (idx + 1) + ": select a product."); return } if (qty <= 0) {errors.push("Line " + (idx + 1) + ": quantity must be at least 1."); return } requested[sku] = (requested[sku] || 0) + qty}); Object.entries(requested).forEach(([sku, qty]) => {let p = products.find(x => x.sku === sku); if (p && qty > p.qty) errors.push(p.name + ": requested " + qty + ", available " + p.qty + ". Reduce quantity or receive stock first.")}); return errors}
+        function calcInvoice() {let subtotal = 0; document.querySelectorAll("#invoiceLines tr").forEach(tr => {let sku = tr.querySelector(".lineProduct").value, p = products.find(x => x.sku === sku), qty = +tr.querySelector(".lineQty").value || 0, rate = +tr.querySelector(".lineRate").value || 0, amount = qty * rate; subtotal += amount; tr.querySelector(".lineAmount").textContent = money(amount); tr.querySelector(".avail").textContent = p ? p.qty : "—"; let msg = tr.querySelector(".stockmsg"); msg.textContent = p && qty > p.qty ? "Only " + p.qty + " available" : ""}); let tax = subtotal * (Math.max(0, +$("taxRate").value || 0) / 100); $("subtotal").textContent = money(subtotal); $("taxAmount").textContent = money(tax); $("grandTotal").textContent = money(subtotal + tax); let errs = invoiceCheck(); $("invoiceValidation").innerHTML = errs.length ? '<div class="notice" style="background:#ffeff0;color:#b32f3b">' + errs.map(esc).join("<br>") + '</div>' : '<div style="font-size:12px;color:#12815e">✓ Stock check passed for currently selected quantities.</div>'; $("postInvoiceBtn").disabled = errs.length > 0 || subtotal <= 0; $("postInvoiceBtn").style.opacity = $("postInvoiceBtn").disabled ? ".55" : "1"}
+        $("invoiceForm").onsubmit = e => {e.preventDefault(); let errs = invoiceCheck(); if (errs.length) {toast(errs[0]); return } let d = Object.fromEntries(new FormData(e.target)), lines = []; document.querySelectorAll("#invoiceLines tr").forEach(tr => {let p = products.find(x => x.sku === tr.querySelector(".lineProduct").value), qty = +tr.querySelector(".lineQty").value, rate = +tr.querySelector(".lineRate").value; lines.push({sku: p.sku, name: p.name, qty, rate, amount: qty * rate})}); let subtotal = lines.reduce((s, l) => s + l.amount, 0), tax = subtotal * (Math.max(0, +$("taxRate").value || 0) / 100), no = "INV-" + String(Date.now()).slice(-7);/* re-check immediately before commit */errs = invoiceCheck(); if (errs.length) return toast(errs[0]); lines.forEach(l => {let p = products.find(x => x.sku === l.sku); p.qty -= l.qty; ledger.unshift({name: p.name, sku: p.sku, type: "sale", qty: l.qty, note: "Invoice " + no, user: roleLabel(), time: now()})}); invoices.unshift({no, date: d.date, customer: d.customer, phone: d.phone, payment: d.payment, by: roleLabel(), lines, subtotal, tax, total: subtotal + tax}); persist(); hide("invoiceModal"); renderAll(); toast("Invoice " + no + " created. Stock deducted.")};
+        function viewInvoice(no) {let i = invoices.find(x => x.no === no); if (!i) return; let body = `Invoice: ${i.no}\nCustomer: ${i.customer}\nDate: ${i.date}\nCreated by: ${i.by}\nPayment: ${i.payment}\n\n` + i.lines.map(l => `${l.name} (${l.sku})  ${l.qty} x ${money(l.rate)} = ${money(l.amount)}`).join("\n") + `\n\nSubtotal: ${money(i.subtotal)}\nTax: ${money(i.tax)}\nTOTAL: ${money(i.total)}`; alert(body)}
+        function exportCSV() {let rows = [["Product", "SKU", "Barcode", "Category", "Quantity", "Unit", "Reorder Level", "Cost", "Selling Price"], ...products.map(p => [p.name, p.sku, p.barcode, p.category, p.qty, p.unit, p.reorder, p.cost, p.price])]; let csv = rows.map(r => r.map(v => '"' + String(v ?? "").replace(/"/g, '""') + '"').join(",")).join("\n"), a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"})); a.download = "stockpilot-inventory.csv"; a.click(); URL.revokeObjectURL(a.href)}
+        applyRole(); renderAll();
+    </script>
+</body>
+
+</html>
